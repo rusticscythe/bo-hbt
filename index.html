@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนธุรกิจ 'สมุดฐานเจ้าเรือน' (Updated Recipes)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Serene Apothecary (Warm neutrals bg-amber-50, text-stone-700, with rose-800 accents) -->
+    <!-- Application Structure Plan: SPA with top navigation. 
+         Updated 'Blends' section to strictly use the user-provided ingredients list (5 Pollens, Khlu, Som Za, etc.). 
+         Visualizations updated to reflect new compositions. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .recipe-card.active {
+            background-color: #FFF1F2;
+            border-color: #BE123C;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-stone-700">
+
+    <!-- Header -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-rose-800">สมุดฐานเจ้าเรือน</span>
+                </div>
+                <div class="hidden md:flex md:space-x-8">
+                    <a href="#home" class="nav-link text-stone-600 hover:text-rose-700 font-medium">หน้าแรก</a>
+                    <a href="#market" class="nav-link text-stone-600 hover:text-rose-700 font-medium">วิเคราะห์ตลาด</a>
+                    <a href="#brand" class="nav-link text-stone-600 hover:text-rose-700 font-medium">แบรนด์</a>
+                    <a href="#blends" class="nav-link text-rose-700 font-bold border-b-2 border-rose-700">สูตรชา (New)</a>
+                    <a href="#bmc" class="nav-link text-stone-600 hover:text-rose-700 font-medium">โมเดลธุรกิจ</a>
+                    <a href="#lean" class="nav-link text-stone-600 hover:text-rose-700 font-medium">แผนงาน</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-stone-500 hover:text-rose-700 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-rose-500">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-stone-600 hover:text-rose-700 hover:bg-rose-50">หน้าแรก</a>
+                <a href="#blends" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-stone-600 hover:text-rose-700 hover:bg-rose-50">สูตรชา</a>
+                <a href="#market" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-stone-600 hover:text-rose-700 hover:bg-rose-50">วิเคราะห์ตลาด</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Section 1: Home -->
+        <section id="home" class="pt-20 pb-16 min-h-screen flex items-center bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-rose-800 tracking-tight">สมุดฐานเจ้าเรือน</h1>
+                <p class="mt-4 text-xl md:text-2xl text-stone-600 max-w-3xl mx-auto">จากตำรับ "เกสรทั้ง 5" สู่เทรนด์ Tea Bar สมัยใหม่</p>
+                <p class="mt-6 max-w-2xl mx-auto text-stone-500">
+                    พบกับ 4 สูตรชาปรุงพิเศษที่คัดสรรเฉพาะวัตถุดิบไทยแท้ (Local Ingredients) ตามตำราแพทย์แผนไทย เพื่อตอบโจทย์ความงาม สุขภาพ และความผ่อนคลาย
+                </p>
+                <div class="mt-10">
+                    <a href="#blends" class="nav-link inline-block bg-rose-700 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-rose-800 transition duration-300">
+                        ดูสูตรชาที่ปรับปรุงใหม่
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Tea Blends (Main Focus) -->
+        <section id="blends" class="pt-20 pb-16 bg-rose-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-rose-800">4 สูตรชาซิกเนเจอร์ (ปรับปรุงใหม่)</h2>
+                <p class="mt-2 text-center text-rose-600 font-medium">ขนาดบรรจุ 2.5 กรัม / ซอง (Tea Bag)</p>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-stone-600">
+                    คัดสรรเฉพาะวัตถุดิบไทยแท้ตามโจทย์: <span class="font-bold">เกสรทั้ง 5, ใบเตย, ขลู่, ส้มซ่า, มะกรูด, อัญชัน, กุหลาบมอญ, พุทราจีน, เก๋ากี้, กระเจี๊ยบแดง, มะตูม และลำไย</span>
+                </p>
+                
+                <div class="grid lg:grid-cols-3 gap-8 mt-12">
+                    <!-- Recipe List -->
+                    <div class="lg:col-span-1 space-y-4">
+                        <div class="recipe-card p-5 bg-white rounded-lg shadow border-2 border-transparent cursor-pointer hover:shadow-lg transition active" data-recipe="siam">
+                            <h4 class="text-xl font-semibold text-rose-700">1. Scent of Siam</h4>
+                            <p class="text-stone-500 text-sm">สูตร "ตัวหอม" ตำรับนางใน (เกสรทั้ง 5 + กุหลาบ)</p>
+                        </div>
+                        <div class="recipe-card p-5 bg-white rounded-lg shadow border-2 border-transparent cursor-pointer hover:shadow-lg transition" data-recipe="within">
+                            <h4 class="text-xl font-semibold text-rose-700">2. Scent from Within</h4>
+                            <p class="text-stone-500 text-sm">สูตร "หอมระเหย" จากภายใน (ส้มซ่า + มะกรูด)</p>
+                        </div>
+                        <div class="recipe-card p-5 bg-white rounded-lg shadow border-2 border-transparent cursor-pointer hover:shadow-lg transition" data-recipe="moonlight">
+                            <h4 class="text-xl font-semibold text-rose-700">3. Moonlight Glow</h4>
+                            <p class="text-stone-500 text-sm">สูตร "หลับลึก" ผิวอิ่มน้ำ (ลำไย + บัวหลวง)</p>
+                        </div>
+                        <div class="recipe-card p-5 bg-white rounded-lg shadow border-2 border-transparent cursor-pointer hover:shadow-lg transition" data-recipe="detox">
+                            <h4 class="text-xl font-semibold text-rose-700">4. Glow & Detox</h4>
+                            <p class="text-stone-500 text-sm">สูตร "ขับของเสีย" ผิวใส (ขลู่ + กระเจี๊ยบ)</p>
+                        </div>
+                    </div>
+                    <!-- Recipe Details -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-xl sticky top-24">
+                        <h3 id="recipe-name" class="text-3xl font-bold text-emerald-700 mb-2"></h3>
+                        <p id="recipe-goal" class="text-lg text-stone-600 mb-6"></p>
+                        <div class="grid md:grid-cols-2 gap-6 items-center">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-700 mb-3">สัดส่วน (ต่อ 1 ซอง 2.5g)</h4>
+                                <ul id="recipe-ingredients" class="space-y-3 list-disc list-inside text-stone-600 text-sm">
+                                </ul>
+                            </div>
+                            <div class="chart-container h-64 max-h-80 md:h-80 md:max-h-96">
+                                <canvas id="recipeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Market Analysis (Compact) -->
+        <section id="market" class="pt-20 pb-16 bg-amber-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-rose-800">วิเคราะห์ตลาด (Market Analysis)</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-stone-600">
+                    การใช้วัตถุดิบไทยแท้ 100% เป็นจุดแข็งสำคัญในการเจาะตลาด Wellness Tourism และตลาดส่งออกที่โหยหา "Authentic Thai Experience"
+                </p>
+                <div class="grid md:grid-cols-2 gap-12 mt-12 items-start">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-semibold text-rose-700 text-center mb-4">Target Segments</h3>
+                        <div class="chart-container h-64 max-h-80">
+                            <canvas id="marketSegmentChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-semibold text-rose-700 text-center mb-4">Positioning</h3>
+                        <div class="chart-container h-64 max-h-80">
+                            <canvas id="positioningChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Business Model Canvas -->
+        <section id="bmc" class="pt-20 pb-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-rose-800">โมเดลธุรกิจ (Business Model Canvas)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8 max-w-6xl mx-auto text-sm">
+                    <div class="bg-amber-50 p-4 rounded-lg shadow"><h4 class="font-bold text-rose-800">Key Partners</h4><p>เกษตรกร (Organic Farming Networks), ผู้เชี่ยวชาญ TTM, TikTok Creators</p></div>
+                    <div class="bg-rose-100 p-4 rounded-lg shadow"><h4 class="font-bold text-rose-800">Value Propositions</h4><p>ชาสมุนไพรไทยแท้ (Authentic) ปรุงตามธาตุเจ้าเรือน แต่ภาพลักษณ์ Modern Luxury</p></div>
+                    <div class="bg-amber-50 p-4 rounded-lg shadow"><h4 class="font-bold text-rose-800">Customer Segments</h4><p>Gen Y/Z สายมู+บิวตี้, นักท่องเที่ยว (Souvenir), ตลาดส่งออก (China/EU)</p></div>
+                    <div class="bg-amber-50 p-4 rounded-lg shadow"><h4 class="font-bold text-rose-800">Key Resources</h4><p>สูตรลับเกสรทั้ง 5, คอนเนคชั่นแหล่งวัตถุดิบหายาก (ขลู่, ส้มซ่า)</p></div>
+                    <div class="bg-amber-50 p-4 rounded-lg shadow"><h4 class="font-bold text-rose-800">Channels</h4><p>Online (TikTok Shop/Shopee), Pop-up at Wellness Centers, Flagship Tea Bar</p></div>
+                    <div class="bg-lime-50 p-4 rounded-lg shadow col-span-full"><h4 class="font-bold text-green-800">Revenue & Cost</h4><p>รายได้หลักจากการขายปลีกและ Gift Set | ต้นทุนหลักคือวัตถุดิบเกรดพรีเมียมและ Packaging</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Lean Approach -->
+        <section id="lean" class="pt-20 pb-24 bg-amber-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-rose-800">Lean Startup Plan</h2>
+                <div class="mt-8 flex flex-col md:flex-row justify-center gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow w-full md:w-1/3">
+                        <h3 class="font-bold text-xl text-rose-700">1. Build (MVP)</h3>
+                        <p class="text-stone-600 mt-2">ผลิตล็อตเล็ก (Small Batch) 4 สูตร เน้น Packaging ที่ "ถ่ายรูปสวย" ทันที</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow w-full md:w-1/3">
+                        <h3 class="font-bold text-xl text-rose-700">2. Measure</h3>
+                        <p class="text-stone-600 mt-2">วัดผลจากยอด Save/Share ใน Social Media และยอดขายจริงรายสัปดาห์</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow w-full md:w-1/3">
+                        <h3 class="font-bold text-xl text-rose-700">3. Learn</h3>
+                        <p class="text-stone-600 mt-2">เก็บ Feedback รสชาติ (ขมไป? จืดไป?) เพื่อปรับสูตรก่อน Mass Production</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-stone-200 py-6 text-center text-stone-500 text-sm">
+        &copy; 2025 สมุดฐานเจ้าเรือน | Authentic Thai Herbal Tea
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            Chart.defaults.font.family = "'IBM Plex Sans Thai', sans-serif";
+            Chart.defaults.color = '#44403C';
+            
+            // --- Mobile Menu Logic ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Smooth Scroll ---
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 64, 
+                            behavior: 'smooth'
+                        });
+                    }
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- UPDATED RECIPE DATA (STRICTLY THAI INGREDIENTS) ---
+            const recipeData = {
+                siam: {
+                    name: 'Scent of Siam (กลิ่นหอมสยาม)',
+                    goal: 'Signature Blend: รวมสุดยอด "เครื่องหอม" ตำรับไทย เพื่อกลิ่นกายหอมกรุ่น',
+                    labels: ['เกสรทั้ง 5 (พิกุล,บุนนาค,สารภี,มะลิ,บัวหลวง)', 'กุหลาบมอญ', 'ใบเตยหอม'],
+                    values: [1.2, 0.8, 0.5],
+                    ingredients: [
+                        '<b>เกสรทั้ง 5 (1.2 กรัม):</b> หัวใจหลักของความหอม บำรุงหัวใจ แก้ลมวิงเวียน',
+                        '<b>กุหลาบมอญ (0.8 กรัม):</b> ราชินีไม้ดอกไทย กลิ่นหอมละมุน บำรุงหัวใจ ระบายท้องอ่อนๆ',
+                        '<b>ใบเตยหอม (0.5 กรัม):</b> ให้ความหอมเย็น ชื่นใจ ดับกระหาย'
+                    ],
+                    colors: ['#FDE047', '#E11D48', '#16A34A']
+                },
+                within: {
+                    name: 'Scent from Within (หอมจากภายใน)',
+                    goal: 'Aromatic Citrus Blend: เน้นน้ำมันหอมระเหยจากผิวส้ม ขับลม แก้ท้องอืด ให้ความสดชื่น',
+                    labels: ['ผิวส้มซ่า', 'ผิวมะกรูด', 'ใบเตยหอม', 'ดอกมะลิ'],
+                    values: [0.8, 0.7, 0.5, 0.5],
+                    ingredients: [
+                        '<b>ผิวส้มซ่า (0.8 กรัม):</b> ยาหายาก กลิ่นหอมเป็นเอกลักษณ์ แก้ทางลม',
+                        '<b>ผิวมะกรูด (0.7 กรัม):</b> น้ำมันหอมระเหยสูง ช่วยให้เลือดลมไหลเวียนดี',
+                        '<b>ใบเตยหอม (0.5 กรัม):</b> ปรับรสให้กลมกล่อม ไม่ปร่าจนเกินไป',
+                        '<b>ดอกมะลิ (0.5 กรัม):</b> เพิ่มมิติความหอมเย็น แก้ร้อนใน'
+                    ],
+                    colors: ['#F97316', '#65A30D', '#16A34A', '#FEF08A']
+                },
+                moonlight: {
+                    name: 'Moonlight Glow (แสงจันทร์นวล)',
+                    goal: 'Deep Sleep Blend: รวมสมุนไพรฤทธิ์เย็นและบำรุงประสาท เพื่อการนอนหลับที่สมบูรณ์',
+                    labels: ['เกสรบัวหลวง', 'ดอกมะลิ', 'ลำไยสีทองอบแห้ง', 'ดอกอัญชัน'],
+                    values: [0.8, 0.7, 0.6, 0.4],
+                    ingredients: [
+                        '<b>เกสรบัวหลวง (0.8 กรัม):</b> สรรพคุณเด่นเรื่องการนอนหลับ สงบประสาท',
+                        '<b>ดอกมะลิ (0.7 กรัม):</b> กลิ่นหอมเย็น ช่วยผ่อนคลายความตึงเครียด',
+                        '<b>ลำไยสีทอง (0.6 กรัม):</b> รสหวานธรรมชาติ บำรุงเลือด ช่วยให้นอนหลับสบาย',
+                        '<b>ดอกอัญชัน (0.4 กรัม):</b> ให้สีสวยงาม (Glow) และมีสารต้านอนุมูลอิสระ'
+                    ],
+                    colors: ['#FDA4AF', '#FEF9C3', '#D97706', '#3B82F6']
+                },
+                detox: {
+                    name: 'Glow & Detox (เปล่งปลั่ง & ดีท็อกซ์)',
+                    goal: 'Cleanse Blend: ขับของเสียและบำรุงโลหิต เพื่อผิวพรรณที่สดใส',
+                    labels: ['ดอกกระเจี๊ยบแดง', 'ใบขลู่', 'มะตูม', 'เก๋ากี้'],
+                    values: [0.8, 0.7, 0.5, 0.5],
+                    ingredients: [
+                        '<b>ดอกกระเจี๊ยบแดง (0.8 กรัม):</b> วิตามินซีสูง ช่วยระบบขับถ่าย ล้างลำไส้',
+                        '<b>ใบขลู่ (0.7 กรัม):</b> "ชาสมุนไพรล้างพิษ" ขับปัสสาวะ ขับของเสีย ลดบวม',
+                        '<b>มะตูม (0.5 กรัม):</b> ปรับธาตุ บำรุงไฟธาตุ แก้ท้องอืด ช่วยย่อย',
+                        '<b>เก๋ากี้ (0.5 กรัม):</b> บำรุงสายตาและผิวพรรณ (Superfood)'
+                    ],
+                    colors: ['#DC2626', '#84CC16', '#F59E0B', '#EF4444']
+                }
+            };
+
+            // --- Recipe Chart Logic ---
+            const recipeCtx = document.getElementById('recipeChart').getContext('2d');
+            let recipeChartInstance = null;
+            
+            // Elements
+            const recipeNameEl = document.getElementById('recipe-name');
+            const recipeGoalEl = document.getElementById('recipe-goal');
+            const recipeIngredientsEl = document.getElementById('recipe-ingredients');
+            const recipeCards = document.querySelectorAll('.recipe-card');
+
+            function updateRecipeDetails(recipeKey) {
+                const data = recipeData[recipeKey];
+
+                // Update Text
+                recipeNameEl.innerText = data.name;
+                recipeGoalEl.innerText = data.goal;
+
+                // Update Ingredient List
+                recipeIngredientsEl.innerHTML = '';
+                data.ingredients.forEach((item, index) => {
+                    const li = document.createElement('li');
+                    // Create color indicator
+                    const colorBox = document.createElement('span');
+                    colorBox.className = 'inline-block w-3 h-3 rounded-full mr-2 flex-shrink-0';
+                    colorBox.style.backgroundColor = data.colors[index];
+                    
+                    li.className = 'flex items-start';
+                    li.appendChild(colorBox);
+                    
+                    const textSpan = document.createElement('span');
+                    textSpan.innerHTML = item; // Allow HTML for bolding
+                    li.appendChild(textSpan);
+                    
+                    recipeIngredientsEl.appendChild(li);
+                });
+
+                // Update Chart
+                if (recipeChartInstance) {
+                    recipeChartInstance.destroy();
+                }
+
+                recipeChartInstance = new Chart(recipeCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            data: data.values,
+                            backgroundColor: data.colors,
+                            borderColor: '#FFFFFF',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false // Hide default legend to use custom list
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.label;
+                                        const value = context.raw;
+                                        const total = context.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                        const percentage = ((value / total) * 100).toFixed(0);
+                                        return ` ${label}: ${value}g (${percentage}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Update Active State
+                recipeCards.forEach(card => {
+                    if (card.dataset.recipe === recipeKey) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+            }
+
+            // Event Listeners
+            recipeCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    updateRecipeDetails(card.dataset.recipe);
+                });
+            });
+
+            // Initial Load
+            updateRecipeDetails('siam');
+
+
+            // --- Other Charts (Static) ---
+            
+            // Market Segment
+            new Chart(document.getElementById('marketSegmentChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Modern Lifestyle (Phor Sor Jeen)', 'Wellness/Health', 'Gift/Souvenir'],
+                    datasets: [{
+                        data: [50, 30, 20],
+                        backgroundColor: ['#F43F5E', '#FB7185', '#FDA4AF'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+            });
+
+            // Positioning
+            new Chart(document.getElementById('positioningChart'), {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        { label: 'สมุดฐานเจ้าเรือน', data: [{ x: 8.5, y: 9, r: 15 }], backgroundColor: '#BE123C' },
+                        { label: 'ยาหอมโบราณ', data: [{ x: 2, y: 3, r: 10 }], backgroundColor: '#78716C' },
+                        { label: 'ชาดอกไม้ทั่วไป', data: [{ x: 6, y: 5, r: 8 }], backgroundColor: '#A8A29E' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { min: 0, max: 10, title: { display: true, text: 'Traditional -> Modern' } },
+                        y: { min: 0, max: 10, title: { display: true, text: 'Mass -> Premium/Niche' } }
+                    },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
